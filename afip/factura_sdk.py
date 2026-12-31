@@ -349,7 +349,8 @@ class FacturaSDK:
 
     fresh = abs(int(time.time()) - timestamp) <= tolerance
 
-    return fresh and hmac.compare_digest(expected, received)
+    # Compared as bytes: compare_digest rejects str with non-ASCII characters
+    return fresh and hmac.compare_digest(expected.encode("utf-8"), received.encode("utf-8"))
 
   # Verify the signature of a webhook delivery and parse its event (event_id, type, created, data)
   #
